@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilregister · Grupp 21</title>
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <!-- Vi använder samma bilbild i formuläret och på korten. Vi ändrar färgen med currentColor. -->
+  <svg aria-hidden="true" class="position-absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="hjul" viewBox="0 0 42 42">
+      <circle cx="21" cy="21" r="20" fill="#192839"/>
+      <circle cx="21" cy="21" r="12" fill="#edf1f3"/>
+      <path d="M21 11v20M12 16l18 10m-18 0 18-10" stroke="#8594a2" stroke-width="4"/>
+      <circle cx="21" cy="21" r="4" fill="#182739"/>
+    </symbol>
+    <symbol id="bil" viewBox="0 0 300 116">
+      <ellipse cx="149" cy="103" rx="137" ry="5" fill="#163448" opacity=".14"/>
+      <path d="M15 81V59l8-5 8-24-6-4 5-4q70-11 114-4 19 3 65 34l53 9q20 3 22 17l3 13-27 4H26q-11-3-11-14Z"
+            fill="currentColor" stroke="#1b3045" stroke-width="2.5"/>
+      <path d="M36 50l5-20 62-4 1 24Zm77-24q30-3 43 5l34 19h-76Z" fill="#20354b" stroke="#18283a" stroke-width="2"/>
+      <path d="M41 32l43-3-20 19H38zm82-3 20 1-17 17h-10Z" fill="white" opacity=".18"/>
+      <path d="M16 62h177l67 6" fill="none" stroke="#fff" stroke-width="2" opacity=".48"/>
+      <path d="M16 81h267l2 9-27 4H25Z" fill="#0c253a" opacity=".26"/>
+      <path d="M108 53v31h75l7-29" fill="none" stroke="#112235" opacity=".36"/>
+      <path d="M119 60h11m-49 0h11m91-10h11" stroke="#142438" stroke-linecap="round" stroke-width="4"/>
+      <path d="M17 59h18l-3 10H17Z" fill="#ef544b"/>
+      <path d="M254 65l21 3 6 8h-18Z" fill="#fff3b6"/>
+      <path d="M37 92a24 24 0 0 1 48 0m125 0a24 24 0 0 1 48 0" fill="#132336"/>
+      <use href="#hjul" x="40" y="65" width="42" height="42"/>
+      <use href="#hjul" x="213" y="65" width="42" height="42"/>
+    </symbol>
+  </svg>
+
+  <header class="bg-white border-bottom">
+    <div class="container d-flex align-items-center gap-3 py-3">
+      <svg class="logo" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="12" fill="#114d46"/>
+        <path d="M8 28l9-15h6l-9 15zm11 0 9-15h6l-9 15z" fill="#d2f594"/>
+      </svg>
+      <h1 class="h4 fw-bold m-0">Bilregister</h1>
+      <div class="ms-auto small text-secondary">GIK339 <span class="mx-1">·</span> Grupp 21</div>
+    </div>
+  </header>
+
+  <main class="container py-4 py-lg-5">
+    <div id="meddelande" role="status" aria-live="polite" class="alert" hidden></div>
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <section class="card overflow-hidden shadow-sm rounded-4">
+          <div class="landskap text-center" aria-hidden="true">
+            <svg id="forhandsvisning" viewBox="0 0 300 116"><use href="#bil"/></svg>
+          </div>
+          <form id="bilform" class="card-body p-4">
+            <h2 id="rubrik" class="h4 fw-bold mb-4">Lägg till bil</h2>
+            <div class="mb-3">
+              <label for="modell" class="form-label">Märke och modell</label>
+              <input id="modell" class="form-control" placeholder="T.ex. Volvo V60" maxlength="60" required pattern=".*\S.*">
+            </div>
+            <div class="row g-3">
+              <div class="col-7">
+                <label for="arsmodell" class="form-label">Årsmodell</label>
+                <input id="arsmodell" type="number" class="form-control" min="1886" placeholder="T.ex. 2022" required>
+              </div>
+              <div class="col-5">
+                <label for="farg" class="form-label">Färg</label>
+                <input id="farg" type="color" class="form-control form-control-color w-100" value="#2877c7">
+              </div>
+            </div>
+            <div class="d-grid gap-2 mt-4">
+              <button id="spara" class="btn btn-success" type="submit">Spara bil</button>
+              <button id="avbryt" class="btn btn-outline-secondary" type="button" hidden>Avbryt ändring</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <section class="col-lg-7" aria-labelledby="list-rubrik">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <h2 id="list-rubrik" class="h4 fw-bold m-0">Sparade bilar</h2>
+          <span id="antal" class="badge rounded-pill"></span>
+        </div>
+        <div id="lista" class="vstack gap-3" aria-live="polite"></div>
+        <div id="tomt" class="rounded-4 text-center px-3 py-5" hidden>
+          <svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+               stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 52V22L32 10l26 12v30M14 52V26h36v26M15 33h34M15 40h34M2 52h60"/>
+          </svg>
+          <h3 class="h5 mt-3 fw-semibold">Här visas dina bilar</h3>
+          <p class="text-secondary mb-0">Fyll i formuläret och välj Spara bil för att börja.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Vi fyller mallen med bilens uppgifter när vi får svar från servern. -->
+  <template id="bilkort">
+    <article class="card rounded-4">
+      <div class="card-body d-flex align-items-center gap-3 flex-wrap">
+        <div class="bild rounded-3 text-center">
+          <svg viewBox="0 0 300 116" aria-hidden="true"><use href="#bil"/></svg>
+        </div>
+        <div class="uppgifter flex-grow-1">
+          <h3 class="h5 fw-bold text-break mb-1"></h3>
+          <p class="text-secondary small mb-0"></p>
+        </div>
+        <div class="d-flex gap-2 knappar">
+          <button type="button" class="andra btn btn-sm btn-outline-secondary">Ändra</button>
+          <button type="button" class="radera btn btn-sm btn-outline-danger">Ta bort</button>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

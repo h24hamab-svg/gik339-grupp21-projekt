@@ -1,0 +1,18 @@
+{
+  "name": "gik339-grupp21-projekt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilregister för grupp 21 i GIK339",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.11.1",
+    "bootstrap": "5.3.9",
+    "express": "5.3.0"
+  }
+}

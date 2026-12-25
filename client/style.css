@@ -1,0 +1,35 @@
+body {
+  background: #f5f7f6;
+  color: #172f36;
+  font-family: system-ui, sans-serif;
+}
+.container { max-width: 1150px; }
+h1, h2, h3 { letter-spacing: -.03em; }
+.card { --bs-card-border-color: #dae3df; color: inherit; }
+.form-label { font-size: .92rem; font-weight: 600; }
+.form-control, .btn:not(.btn-sm) { min-height: 46px; }
+.btn { font-weight: 600; }
+.btn-success {
+  --bs-btn-bg: #114d46;
+  --bs-btn-border-color: #114d46;
+  --bs-btn-hover-bg: #0e3c36;
+}
+#antal { color: #114d46; background: #d7eee3; }
+#tomt { background: white; border: 2px dashed #cddbd6; }
+#tomt svg { color: #548479; }
+.bild { background: #f2f5f6; width: 120px; padding: 10px 4px; }
+.uppgifter { flex-basis: 110px; min-width: 0; }
+.landskap {
+  background: radial-gradient(circle at 79% 28%, #fff8cc 0 8%, transparent 8.3%),
+              linear-gradient(165deg, transparent 55%, #c1d9cc 55.2%),
+              linear-gradient(20deg, #aac8bd 38%, transparent 38.2%), #def0eb;
+  border-bottom: 12px solid #94b5a6;
+}
+#forhandsvisning { width: 68%; max-width: 285px; margin: 30px 0 4px; color: #2877c7; }
+/* Vi ger båda knapparna lika mycket plats på små skärmar. */
+@media (max-width: 575px) {
+  .knappar { width: 100%; }
+  .knappar button { flex: 1; min-height: 44px; }
+  .logo { width: 34px; }
+  header .small { font-size: .78rem; }
+}
